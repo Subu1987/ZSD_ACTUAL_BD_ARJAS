@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZSD_SALES_FIORI_DASHBOARD_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZSD_SALES_FIORI_DASHBOARDType" sap:label="Sales Dashboard" sap:semantics="aggregate" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" Nullable="false" sap:filterable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="TotaledProperties" Type="Edm.String" sap:aggregation-role="totaled-properties-list" sap:is-annotation="true" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="BaseUom" Type="Edm.String" MaxLength="3" sap:aggregation-role="dimension" sap:label="Base Unit" sap:creatable="false" sap:updatable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="Calday" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:text="Calday_T" sap:label="Calendar Day" sap:creatable="false" sap:updatable="false" sap:semantics="yearmonthday"/>
+                <Property Name="Calday_T" Type="Edm.String" MaxLength="10" sap:label="Calendar Day (Description)" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="Calmonth" Type="Edm.String" MaxLength="6" sap:aggregation-role="dimension" sap:label="CALMONTH" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Calweek" Type="Edm.String" MaxLength="7" sap:aggregation-role="dimension" sap:label="Calendar Year/Week" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Calyear" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:label="CALYEAR" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="CompCode" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:label="Company code" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Createdon" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:text="Createdon_T" sap:label="Created on" sap:creatable="false" sap:updatable="false" sap:semantics="yearmonthday"/>
+                <Property Name="Createdon_T" Type="Edm.String" MaxLength="10" sap:label="Created on (Description)" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="DocCurrcy" Type="Edm.String" MaxLength="5" sap:aggregation-role="dimension" sap:label="Document currency" sap:creatable="false" sap:updatable="false" sap:semantics="currency-code"/>
+                <Property Name="DocNumber" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:label="Sales document" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="DocType" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:label="Sales doc. type" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Fiscvarnt" Type="Edm.String" MaxLength="2" sap:aggregation-role="dimension" sap:label="Fiscal Year Variant" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Fiscyear" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:label="Fiscal year" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Material" Type="Edm.String" MaxLength="18" sap:aggregation-role="dimension" sap:label="MATERIAL" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Plant" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:label="Plant" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Premonth" Type="Edm.String" MaxLength="6" sap:aggregation-role="dimension" sap:label="PREMONTH" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Preyear" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:label="PREYEAR" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Recordmode" Type="Edm.String" MaxLength="1" sap:aggregation-role="dimension" sap:label="Record Mode" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SalesUnit" Type="Edm.String" MaxLength="3" sap:aggregation-role="dimension" sap:label="Sales unit" sap:creatable="false" sap:updatable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="SoldTo" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:label="Sold-to party" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SOrdItem" Type="Edm.String" MaxLength="6" sap:aggregation-role="dimension" sap:label="Item" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="NetPrice" Type="Edm.Decimal" Precision="42" Scale="2" sap:aggregation-role="measure" sap:filterable="false" sap:text="NetPrice_F" sap:updatable="false" sap:label="Net price" sap:creatable="false"/>
+                <Property Name="NetPrice_F" Type="Edm.String" MaxLength="60" sap:label="Net price (Formatted)" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="NetValue" Type="Edm.Decimal" Precision="42" Scale="2" sap:aggregation-role="measure" sap:filterable="false" sap:text="NetValue_F" sap:updatable="false" sap:label="Net Value" sap:creatable="false"/>
+                <Property Name="NetValue_F" Type="Edm.String" MaxLength="60" sap:label="Net Value (Formatted)" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="CmlOrQty" Type="Edm.Decimal" Precision="42" Scale="3" sap:aggregation-role="measure" sap:filterable="false" sap:text="CmlOrQty_F" sap:unit="CmlOrQty_E" sap:updatable="false" sap:label="Order quantity" sap:creatable="false"/>
+                <Property Name="CmlOrQty_F" Type="Edm.String" MaxLength="60" sap:label="Order quantity (Formatted)" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="CmlOrQty_E" Type="Edm.String" MaxLength="3" sap:filterable="false" sap:label="Order quantity ()" sap:creatable="false" sap:updatable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="PreCmlOrQty" Type="Edm.Decimal" Precision="42" Scale="3" sap:aggregation-role="measure" sap:filterable="false" sap:text="PreCmlOrQty_F" sap:unit="PreCmlOrQty_E" sap:updatable="false" sap:label="PRECMLORQTY" sap:creatable="false"/>
+                <Property Name="PreCmlOrQty_F" Type="Edm.String" MaxLength="60" sap:label="PRECMLORQTY (Formatted)" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="PreCmlOrQty_E" Type="Edm.String" MaxLength="3" sap:filterable="false" sap:label="PRECMLORQTY ()" sap:creatable="false" sap:updatable="false" sap:semantics="unit-of-measure"/>
+            </EntityType>
+            <EntityType Name="ODataQueryAdditionalMetadata" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ODataQueryMetadata"/>
+                </Key>
+                <Property Name="ODataQueryMetadata" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ODataQueryMetadataValue_Current" Type="Edm.String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ODataQueryMetadataValueAtDefine" Type="Edm.String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityContainer Name="ZSD_SALES_FIORI_DASHBOARD_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZSD_SALES_FIORI_DASHBOARD" EntityType="ZSD_SALES_FIORI_DASHBOARD_CDS.ZSD_SALES_FIORI_DASHBOARDType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="AdditionalMetadata" EntityType="ZSD_SALES_FIORI_DASHBOARD_CDS.ODataQueryAdditionalMetadata" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="http://localhost:8080/webidedispatcher/destinations/GWD/sap/opu/odata/sap/ZSD_SALES_FIORI_DASHBOARD_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://localhost:8080/webidedispatcher/destinations/GWD/sap/opu/odata/sap/ZSD_SALES_FIORI_DASHBOARD_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

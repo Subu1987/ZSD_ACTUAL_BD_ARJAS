@@ -1,0 +1,72 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:smartchart="sap.ui.comp.smartchart"
+	xmlns:sfb="sap.ui.comp.smartfilterbar"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:sl="sap.ui.comp.navpopover"
+	xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	controllerName="com.arjas.zsddashboard.controller.ChartView"
+    height="100%">
+
+	<VBox fitContainer="true">
+		<HBox>
+		<l:HorizontalLayout
+					class="sapUiContentPadding" >
+			<Text text="Annual Business Plan Data" class="sapUiTinyMarginTop" />
+			<l:VerticalLayout
+				class="sapUiContentPadding"
+				width="100%">
+				<Label text="Current Year Quantity(MT)" class="sapUiSmallMarginTop" design="Bold" />
+				<l:HorizontalLayout
+					class="sapUiContentPadding" >
+					<ObjectNumber
+						id="totalQuantity"
+						class="sapMObjectNumberLarge"
+						number="{
+							type: 'sap.ui.model.type.Quantity',
+							formatOptions: {showMeasure: false}
+						}"
+						emphasized="true"
+						state="Warning" />
+				</l:HorizontalLayout>
+			</l:VerticalLayout>
+			<l:VerticalLayout
+				class="sapUiContentPadding"
+				width="100%">
+				<Label text="Previous Year Quantity(MT)" class="sapUiSmallMarginTop" design="Bold" />
+				<l:HorizontalLayout
+						class="sapUiContentPadding" >
+						<ObjectNumber
+						id="actualQuantity"
+						class="sapMObjectNumberLarge"
+						number="{
+							type: 'sap.ui.model.type.Quantity',
+							formatOptions: {showMeasure: false}
+						}"
+						emphasized="true"
+						state="Success" />
+				</l:HorizontalLayout>
+			</l:VerticalLayout>
+			</l:HorizontalLayout>
+		</HBox>
+		<smartchart:SmartChart id ="smartChartGeneral" enableAutoBinding="true"
+			entitySet="zsd_sales_fiori_dashboard" useVariantManagement="true"
+			persistencyKey="PKeyChartExample9" useChartPersonalisation="true"
+			header="" showFullScreenButton="true" selectionMode="Multi"
+			showChartTooltip="true" showDrillBreadcrumbs="false"
+			showDetailsButton="false" showDrillButtons="true"
+			showSemanticNavigationButton="true"
+			height="100%"
+			data:dateFormatSettings='\{"pattern":"y MMMM d"\}'>
+			<smartchart:toolbar>
+				<OverflowToolbar>
+					<ToolbarSpacer/>
+					<OverflowToolbarButton icon="sap-icon://activate" tooltip="Sort by name in ascending order via UI state" press="applyUIState" type="Transparent"/>
+				</OverflowToolbar>
+			</smartchart:toolbar>
+		</smartchart:SmartChart>
+	</VBox>
+</mvc:View>
+

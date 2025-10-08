@@ -1,0 +1,2 @@
+sap.ui.define(["com/arjas/zsddashboard/controller/ChartView.controller"],function(t){"use strict";QUnit.module("ChartView Controller");QUnit.test("I should test the ChartView controller",function(o){var e=new t;e.onInit();o.ok(e)})});
+//# sourceMappingURL=ChartView.controller.js.map

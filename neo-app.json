@@ -1,0 +1,55 @@
+{
+	"welcomeFile": "index.html",
+	"routes": [{
+		"path": "/sap/opu/odata",
+		"target": {
+			"type": "destination",
+			"name": "BID",
+			"entryPath": "/sap/opu/odata"
+		},
+		"description": "BID"
+	}, {
+		"path": "/sap/bc/ui5_ui5",
+		"target": {
+			"type": "destination",
+			"name": "BID",
+			"entryPath": "/sap/bc/ui5_ui5"
+		},
+		"description": "BID"
+	}, {
+		"path": "/resources",
+		"target": {
+			"type": "service",
+			"name": "sapui5",
+			"entryPath": "/resources",
+			"version": "1.71.76"
+		},
+		"description": "SAPUI5 Resources"
+	}, {
+		"path": "/test-resources",
+		"target": {
+			"type": "service",
+			"name": "sapui5",
+			"entryPath": "/test-resources",
+			"version": "1.71.76"
+		},
+		"description": "SAPUI5 Test Resources"
+	}, {
+		"path": "/sap/bc/lrep",
+		"target": {
+			"type": "destination",
+			"name": "BID",
+			"entryPath": "/sap/bc/lrep"
+		},
+		"description": "BID"
+	}, {
+		"path": "/resources/com/arjas/zsddashboard/Component",
+		"target": {
+			"type": "destination",
+			"name": "BID",
+			"entryPath": "/sap/bc/lrep/flex/data/~sTmEWjuujM7FPEwS+s3LP/5z6rQ=~/com.arjas.zsddashboard.Component?version=0.0.1",
+			"preferLocal": true
+		},
+		"description": "com/arjas/zsddashboard/Component Reuse Library"
+	}]
+}
